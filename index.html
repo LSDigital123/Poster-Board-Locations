@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster Board Presentations</title>
+<style>
+  .poster-wrapper {
+    font-family: 'Open Sans', sans-serif;
+    max-width: 100%;
+  }
+
+  .poster-wrapper h2 {
+    color: #1a2b49;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .poster-wrapper .subtitle {
+    color: #555;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .controls input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .controls input[type="text"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  .results-count {
+    font-size: 12px;
+    color: #777;
+    white-space: nowrap;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    border: 1px solid #e2e5ea;
+  }
+
+  table {
+    border-spacing: 0;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    font-size: 13px;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(135deg, #1a2b49, #24395f);
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  thead th .arrow {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 11px;
+    opacity: 0.6;
+  }
+
+  thead th.sorted-asc .arrow::after { content: "▲"; opacity: 1; }
+  thead th.sorted-desc .arrow::after { content: "▼"; opacity: 1; }
+  thead th:not(.sorted-asc):not(.sorted-desc) .arrow::after { content: "⇕"; }
+
+  tbody td {
+    padding: 8px 12px;
+    max-width: 600px;
+    white-space: normal;
+    border-bottom: 1px solid #edeff2;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f7f9fc;
+  }
+
+  tbody tr:hover {
+    background-color: #e9f1ff;
+  }
+
+  tbody tr.hidden-row {
+    display: none;
+  }
+
+  /* MOBILE CARD LAYOUT — triggers under 700px so every field is visible with no horizontal scroll */
+  @media (max-width: 700px) {
+    .table-container {
+      overflow-x: visible;
+      border: none;
+      box-shadow: none;
+    }
+
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      background: #fff;
+      border: 1px solid #e2e5ea;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fff;
+    }
+
+    tbody td {
+      border-bottom: none;
+      padding: 6px 0;
+      white-space: normal;
+      max-width: none;
+    }
+
+    tbody td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 2px;
+    }
+
+    tbody td:first-child {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a2b49;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster-wrapper">
+  <h2>Poster Board Presentations</h2>
+  <p class="subtitle"><strong>To see the location of the poster boards, please check the floorplan.</strong> Tap or click any column header to sort. Use the search box to filter by presenter, company, topic, or title.</p>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search by name, company, topic, or title...">
+    <span class="results-count" id="resultsCount"></span>
+  </div>
+
+  <div class="table-container">
+    <table id="myTable">
+      <thead>
+        <tr>
+          <th data-col="0">Board Number<span class="arrow"></span></th>
+          <th data-col="1">Presenter<span class="arrow"></span></th>
+          <th data-col="2">Company<span class="arrow"></span></th>
+          <th data-col="3">Topic<span class="arrow"></span></th>
+          <th data-col="4">Title<span class="arrow"></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Sophie Cullen</td><td>Promatix Biosciences Ltd</td><td>ADCs - A Maturing Field or Still Room for Disruption?</td><td>Hybrid Avidity-Gated EGFR x EphA2 Bispecific ADC Demonstrates Potent Anti-Tumour Efficacy while Sparing Keratinocytes</td></tr>
+        <tr><td>2</td><td>Lia Kallenberger</td><td>Araris Biotech</td><td>ADCs - A Maturing Field or Still Room for Disruption?</td><td>Targeting Nectin-4 with a first-in-class triple MMAE/dual TOP1i payload ADC showing synergistic activity and favorable tolerability</td></tr>
+        <tr><td>3</td><td>Peter Janes</td><td>Olivia Newton-John Cancer Research Institute</td><td>ADCs - A Maturing Field or Still Room for Disruption?</td><td>Antibody-drug conjugates against active ADAM10 for selective targeting of tumours</td></tr>
+        <tr><td>4</td><td>Jingxian Liu</td><td>WuXi AppTec</td><td>ADCs - A Maturing Field or Still Room for Disruption?</td><td>Development of a Comprehensive ADC Platform Targeting CD19 for Hematologic and Autoimmune Indications</td></tr>
+        <tr><td>5</td><td>Leon Shi</td><td>Biointron</td><td>Advanced In Vivo Antibody Discovery</td><td>AbDrop™ Speeds: Accelerating Your Antibody Discovery with Single B Solution</td></tr>
+        <tr><td>6</td><td>Nicolas Siami</td><td>ProBioTechnology</td><td>Advanced In Vivo Antibody Discovery</td><td>Powerdoma™: an upgraded hybridoma platform boasting fast timeline and improved cost-effectiveness for antibody discovery</td></tr>
+        <tr><td>7</td><td>Lars Malmström</td><td>University of Lund</td><td>Advanced In Vivo Antibody Discovery</td><td>High-Precision Identification and Validation of Antigen-Binding Antibodies by Quantitative AP-MS and Integrative Modeling</td></tr>
+        <tr><td>8</td><td>Sophie Davies</td><td>FairJourney Bio</td><td>Advanced In Vivo Antibody Discovery</td><td>B-Cell Navigator: A Dual-Engine Platform for Rapid, High-Scale Antibody Discovery from the Complete Immune Repertoire</td></tr>
+        <tr><td>9</td><td>Albert Zhang</td><td>FUJIFILM Wako Chemicals Europe</td><td>Advanced In Vivo Antibody Discovery</td><td>Establishment of rabbit monoclonal antibodies against membrane proteins using new single B-cell screening technology</td></tr>
+        <tr><td>10</td><td>Hanna Toftevall</td><td>Genovis</td><td>Advancing ADCs to the Clinic</td><td>GlyCLICK®: A Precise and Versatile Conjugation Platform for Improved Antibody-Drug Conjugates</td></tr>
+        <tr><td>11</td><td>Suresh Anaganti</td><td>NJ Bio, Inc,</td><td>Advancing ADCs to the Clinic</td><td>Comparative Integrated Toxicokinetic Characterization of Trastuzumab-MMAE ADC Using Multiple Bioanalytical Platforms in Mouse Serum</td></tr>
+        <tr><td>12</td><td>Vera Spanke</td><td>University of Innsbruck</td><td>AI &amp; Machine Learning in Antibody Discovery and Development</td><td>Balancing the Extremes for Antibody Developability: Hydrophobic and Electrostatic Germline Framework Signatures for CDR-Loop Compensation</td></tr>
+        <tr><td>13</td><td>Simon Larsen</td><td>Fusion Antibodies</td><td>AI &amp; Machine Learning in Antibody Discovery and Development</td><td>Rational Affinity Maturation Platform (RAMP™)</td></tr>
+        <tr><td>14</td><td>Katharina Kroell</td><td>University of Innsbruck</td><td>AI &amp; Machine Learning in Antibody Discovery and Development</td><td>Mechanistic Basis of pH-Dependent Binding in Engineered Anti-CD3 Antibodies</td></tr>
+        <tr><td>15</td><td>Misaki Oikawa</td><td>RevolKa, Ltd.</td><td>AI &amp; Machine Learning in Antibody Discovery and Development</td><td>AI-based Antibody Framework Design for Developability Breakthroughs</td></tr>
+        <tr><td>16</td><td>Anil Kumar</td><td>KATCUS</td><td>Co-Stimulation and Cell-Engagers</td><td>The Native Edge: KACTUS CD3 VLPs and Nanodiscs for Precision T-cell Therapy and Discovery</td></tr>
+        <tr><td>17</td><td>Xiangyu Rao</td><td>Nona Biosciences</td><td>Co-Stimulation and Cell-Engagers</td><td>Developing a Fully Human CD19 T Cell Engager Using NonaHCAbFx Platform</td></tr>
+        <tr><td>18</td><td>Laura Mateyka</td><td>Plectonic Logibody GmbH</td><td>Co-Stimulation and Cell-Engagers</td><td>LOGIBODY: A Next-Generation AND-Gate T Cell Engager for Precision Cancer Immunotherapy</td></tr>
+        <tr><td>19</td><td>Jan van Ermingen</td><td>University Hospital Tuebingen, Clinical Cooperation Unit Translational Immunology</td><td>Co-Stimulation and Cell-Engagers</td><td>TCR-Based T-Cell Engagement Reduces Cytokine Release While Preserving Antitumor Efficacy in CD38-Targeting Bispecific Antibodies for Multiple Myeloma</td></tr>
+        <tr><td>20</td><td>Adriano Flora</td><td>The Jackson Laboratory</td><td>Co-Stimulation and Cell-Engagers</td><td>A Third-Generation Immune Humanized Mouse Model for the Study of Novel Immuno-Oncology Approaches</td></tr>
+        <tr><td>21</td><td>Ni Zeng</td><td>Fapon Biopharma</td><td>Co-Stimulation and Cell-Engagers</td><td>TCE with Second Signal Boosts Solid Tumor Response Efficacy, Durability and Safety</td></tr>
+        <tr><td>22</td><td>Stephan Brockmann</td><td>Svar Life Science</td><td>Co-Stimulation and Cell-Engagers</td><td>Quantification of bispecific antibody-mediated T-cell activation with engineered CD3 effector and tailored target cells</td></tr>
+        <tr><td>23</td><td>Fabien Quero</td><td>Deeptope</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>Antibody optimization case studies by Deep Mutational Scanning</td></tr>
+        <tr><td>24</td><td>Simon Larsen</td><td>Fusion Antibodies plc</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>OptiMAL®: A Novel Mammalian Display Antibody Discovery Platform for synthetic and AI-designed IgG Libraries</td></tr>
+        <tr><td>25</td><td>Lauren Audi</td><td>Adimab</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>A comprehensive developability panel for accelerating antibody development into the clinic with a selective and highly predictive set of assays</td></tr>
+        <tr><td>26</td><td>Tadeusz Strózik</td><td>Medical University of Lodz</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>Comparative biophysical and computational characterization of parental and engineered anti-EGFRvIII antibodies</td></tr>
+        <tr><td>27</td><td>Jos van Weperen</td><td>Vysens</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>The Role of Avidity in the Engineering of T-cell Engagers</td></tr>
+        <tr><td>28</td><td>Christopher Scheidler</td><td>Proteintech</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>FlexAble 2.0 – A Versatile Tool to Label Antibodies with Dyes, Enzymes or Oligos</td></tr>
+        <tr><td>29</td><td>Andrea Neuner</td><td>Plectonic Logibody GmbH</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>Brighter Signals, Simpler Assays: ULTRA BEACONS for High-Sensitivity Detection.</td></tr>
+        <tr><td>30</td><td>Daniela Kolhep</td><td>Proteintech Germany GmbH</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>VHHs as tools for the biophysical analysis of antibodies using BLI and SPR</td></tr>
+        <tr><td>31</td><td>Guillermo Fernandez Rodriguez</td><td>GenScript Biotech</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>Improving Scalable, High-Throughput Affinity Protein Purification Workflows with Magnetic Beads-Based Automated Solutions</td></tr>
+        <tr><td>32</td><td>Lucas Siow</td><td>GenScript Biotech</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>A Next-Generation Transient CHO Expression Platform Accelerating Antibody Discovery</td></tr>
+        <tr><td>33</td><td>Jos Buijs</td><td>Ridgeview Instruments AB</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>Cell-based binding kinetics: Affinities that matter</td></tr>
+        <tr><td>34</td><td>Marco Guimarães</td><td>FairJourney Bio</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>Balancing Innovation and Developability: A Dual Strategy for Delivering Clinical-Grade VHH Antibodies</td></tr>
+        <tr><td>35</td><td>Claude Nogues</td><td>Kimialys</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>K-Neuro: an SPR-based platform for accelerating drug discovery in neurodegenerative diseases</td></tr>
+        <tr><td>36</td><td>John Devlin</td><td>Epsilogen</td><td>Innovative Antibody Formats and Payload Combinations</td><td>Elucidating the relationship between affinity and potency in the performance of therapeutic IgE</td></tr>
+        <tr><td>37</td><td>Kuo-Hsiang Chuang</td><td>Taipei Medical University</td><td>Innovative Antibody Formats and Payload Combinations</td><td>A Thermosensitive PEG–PLGA Hydrogel Platform Enhances the Safety and Efficacy of CD3 T-Cell Engagers for Solid Tumor Therapy</td></tr>
+        <tr><td>38</td><td>Guoli Zheng</td><td>Biocytogen</td><td>Innovative Antibody Formats and Payload Combinations</td><td>BCG048, a Novel Bispecific Dual-payload ADC Targeting ITGB6 and B7H3, Exhibited Potent Efficacy in Patient-derived Tumor Xenograft Models</td></tr>
+        <tr><td>39</td><td>Raphael Rozenfeld</td><td>Breach Bio</td><td>Masked, Gated &amp; Conditionally Activated Antibodies</td><td>Programming Immune TNF-Family Receptor Signaling Through Engineered TNF ligand Trimer Assembly and Selective Clustering</td></tr>
+        <tr><td>40</td><td>Christian Stocker</td><td>Anaveon AG</td><td>Masked, Gated &amp; Conditionally Activated Antibodies</td><td>ANV700: PD-1–targeted IL-21 signalling for selective T cell reinvigoration and enhanced anti-tumor immunity</td></tr>
+        <tr><td>41</td><td>Ulrich Mayer</td><td>Svar Life Science</td><td>Modulating the Fc Region of Antibodies</td><td>Systematic analysis of Fc mutations designed to reduce or enhance binding to Fc-gamma receptors</td></tr>
+        <tr><td>42</td><td>Sebastian Giehring</td><td>PAIA Biotech GmbH</td><td>Modulating the Fc Region of Antibodies</td><td>pH-dependent FcRn binding and release assay in a microplate: A new method for screening Fc interactions of mAbs, Bispecifics and Fc engineered antibodies</td></tr>
+        <tr><td>43</td><td>Mirjam Dürkoop</td><td>Oslo University Hospital</td><td>Modulating the Fc Region of Antibodies</td><td>Fab-Fc engineering for enhanced antibody mediated target eradication</td></tr>
+        <tr><td>44</td><td>Matthew Colley</td><td>University of Southampton</td><td>Modulating the Fc Region of Antibodies</td><td>Optimizing Immunotherapy for Alzheimer's Disease</td></tr>
+        <tr><td>45</td><td>Steven Edenson</td><td>Promega</td><td>Modulating the Fc Region of Antibodies</td><td>Binding to Bridging: Complete Suite of FcγR Assay Tools Accelerates Antibody Therapeutic Development</td></tr>
+        <tr><td>46</td><td>Elena Jochum</td><td>Adimab</td><td>Multi-specific Engineering</td><td>Development of a versatile, synthetic, heavy chain-only platform for the discovery of monoclonal and multispecific therapeutic antibodies</td></tr>
+        <tr><td>47</td><td>Annarosa Arcangeli</td><td>University of Florence</td><td>Multi-specific Engineering</td><td>A novel antibody-based approach to treat and visualize Triple Negative Breast Cancers: the scDb-HB-TRAIL/ scDb-HB-TRAIL-ICG platform</td></tr>
+        <tr><td>48</td><td>Daniel Johansson</td><td>AAX Biotech</td><td>Multi-specific Engineering</td><td>Opti-mAb: a novel scFv format for improved therapies</td></tr>
+        <tr><td>49</td><td>Lorenz Fülle</td><td>WuXi Biologics</td><td>Multi-specific Engineering</td><td>Bispecific Antibody Discovery: From Strategic Design to Fit-for-Purpose Screening &amp; Characterization</td></tr>
+        <tr><td>50</td><td>Mario Pereira</td><td>ATUM</td><td>Multi-specific Engineering</td><td>Lock-In Bispecifics: A Novel Approach to Eliminate Light Chain Mispairing</td></tr>
+        <tr><td>51</td><td>Severine Fagete</td><td>KBI Biopharma</td><td>Multi-specific Engineering</td><td>Freedom to Balance: TranspoEase™ Select platform Unlocks Higher mAb Productivity</td></tr>
+        <tr><td>52</td><td>Pawel Strzelczyk</td><td>Neuvasq Biotechnologies</td><td>Non-Oncology Novel Targets and Approaches</td><td>Multispecific antibodies targeting Gpr124 or Reck enable neurovascular barrier repair</td></tr>
+        <tr><td>53</td><td>Sean Mc Cafferty</td><td>argenx</td><td>Non-Oncology Novel Targets and Approaches</td><td>Immunology Innovation Program: Developing Antibodies Against Novel Targets via Co-Creation</td></tr>
+        <tr><td>54</td><td>Jochen Stritzker</td><td>LoopLab Bio GmbH</td><td>Non-Oncology Novel Targets and Approaches</td><td>Novel Fc-Engager proteins as targeted approach for antigen-specific immune inhibition</td></tr>
+        <tr><td>55</td><td>Guanglong Ma</td><td>University of Southampton</td><td>Non-Oncology Novel Targets and Approaches</td><td>Differential effects of FcRn antagonists on the subcellular trafficking of FcRn and albumin</td></tr>
+        <tr><td>56</td><td>Young Do Kwon</td><td>National Institutes of Health</td><td>Non-Oncology Novel Targets and Approaches</td><td>Enhancing HIV-1 Antibody Potency through Structure-Based Engineering of Interprotomer Contacts in VRC07-523LS</td></tr>
+        <tr><td>57</td><td>Irene Delgado-Alonso</td><td>Aalborg University</td><td>Non-Oncology Novel Targets and Approaches</td><td>Antibody multimerization via leucine zippers for improved SARS-CoV-2 neutralization</td></tr>
+        <tr><td>58</td><td>Léo Marx</td><td>Debiopharm</td><td>Novel Payload and Linker Technologies</td><td>Enhancing Therapeutic Efficacy And Overcoming Resistance With A Novel Dual-Payload Antibody-Drug Conjugate Technology</td></tr>
+        <tr><td>59</td><td>Suman Manna</td><td>University College London</td><td>Novel Payload and Linker Technologies</td><td>Investigations into the nitrile bis-thiol (NBT) reaction and its applications to antibody bioconjugation and nitrile prodrug design</td></tr>
+        <tr><td>60</td><td>Eric Chabrol</td><td>Jubilant Biosys</td><td>Novel Payload and Linker Technologies</td><td>Synthesis, Characterization and In Vitro Evaluation of a BRD4 Targeting Degrader Antibody Conjugate</td></tr>
+        <tr><td>61</td><td>Stan Poslavsky</td><td>MiLaboratories</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>Beyond fold change: decomposing display selection into quality, specificity, and cross-antigen profiles</td></tr>
+        <tr><td>62</td><td>Marie Hommel</td><td>MImAbs</td><td>Advancing ADCs to the Clinic</td><td>A fast and robust development process providing new highly internalized anti-hHER2 antibody–drug conjugates</td></tr>
+        <tr><td>63</td><td>Pegah Nammian</td><td>UiO</td><td>Advanced In Vivo Antibody Discovery</td><td>Identification and Enrichment of PSA–HLA-A2-Specific TCR Mimic Antibodies Using Integrated Phage and Yeast Display Systems</td></tr>
+        <tr><td>64</td><td>Sheikh Mohammed Arif</td><td>University of Cambridge</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>Generation of immune-derived Naja PLA2-neutralising recombinant antibodies by phage display</td></tr>
+        <tr><td>65</td><td>Ruben Tomas</td><td>Nuclera</td><td>AI &amp; Machine Learning in Antibody Discovery and Development</td><td>Cell-Free–Produced Antibodies Match CHO for Binding Assessment</td></tr>
+        <tr><td>66</td><td>Thomas Klünemann</td><td>Yumab GmbH</td><td>Emerging In Vitro Approaches to Antibody Discovery</td><td>Next generation natural antibody libraries "Pairing what belongs together"</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(function() {
+  const table = document.getElementById('myTable');
+  const tbody = table.querySelector('tbody');
+  const headers = table.querySelectorAll('thead th');
+  const searchInput = document.getElementById('searchInput');
+  const resultsCount = document.getElementById('resultsCount');
+
+  const headerLabels = Array.from(headers).map(h => h.textContent.replace(/[▲▼⇕]/g, '').trim());
+  tbody.querySelectorAll('tr').forEach(row => {
+    Array.from(row.children).forEach((cell, i) => {
+      cell.setAttribute('data-label', headerLabels[i]);
+    });
+  });
+
+  function updateCount() {
+    const visible = tbody.querySelectorAll('tr:not(.hidden-row)').length;
+    const total = tbody.querySelectorAll('tr').length;
+    resultsCount.textContent = visible + ' of ' + total + ' entries shown';
+  }
+
+  headers.forEach((header, index) => {
+    header.addEventListener('click', () => {
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const isNumeric = index === 0;
+      const currentlyAsc = header.classList.contains('sorted-asc');
+
+      headers.forEach(h => h.classList.remove('sorted-asc', 'sorted-desc'));
+
+      rows.sort((a, b) => {
+        let valA = a.children[index].textContent.trim();
+        let valB = b.children[index].textContent.trim();
+        if (isNumeric) {
+          valA = parseInt(valA, 10);
+          valB = parseInt(valB, 10);
+          return currentlyAsc ? valB - valA : valA - valB;
+        }
+        return currentlyAsc
+          ? valB.localeCompare(valA, undefined, { sensitivity: 'base' })
+          : valA.localeCompare(valB, undefined, { sensitivity: 'base' });
+      });
+
+      header.classList.add(currentlyAsc ? 'sorted-desc' : 'sorted-asc');
+      rows.forEach(row => tbody.appendChild(row));
+    });
+  });
+
+  searchInput.addEventListener('input', () => {
+    const term = searchInput.value.toLowerCase();
+    tbody.querySelectorAll('tr').forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.classList.toggle('hidden-row', !text.includes(term));
+    });
+    updateCount();
+  });
+
+  updateCount();
+})();
+</script>
+
+</body>
+</html>
